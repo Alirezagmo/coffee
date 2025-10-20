@@ -1,0 +1,275 @@
+/* Modern Persian Coffee Shop Theme */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+:root {
+    --brand: #6b4f3a;
+    --brand-light: #8c5a52;
+    --accent: #cfa07a;
+    --bg: #fffaf6;
+    --text: #2f2f2f;
+    --shadow-sm: 0 2px 8px rgba(107,79,58,0.08);
+    --shadow-md: 0 4px 16px rgba(107,79,58,0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Vazirmatn", system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding-top: 76px;
+    line-height: 1.8;
+}
+
+/* Navbar Animations */
+.navbar {
+    background: linear-gradient(90deg, #3b2f2f, #5a423f) !important;
+    padding: 1rem 0;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    padding: 0.5rem 0;
+    background: rgba(59,47,47,0.95) !important;
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    color: var(--accent) !important;
+    transition: var(--transition);
+    font-size: 1.5rem;
+}
+
+.navbar-brand:hover {
+    transform: translateY(-1px);
+    color: #fff !important;
+}
+
+.nav-link {
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 1rem;
+    left: 1rem;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: var(--transition);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* Cards with Hover Effects */
+.card {
+    border: none;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+.card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Buttons with Gradients */
+.btn {
+    font-family: "Vazirmatn";
+    font-weight: 600;
+    padding: 0.625rem 1.5rem;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, var(--brand), var(--brand-light));
+    border: none;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107,79,58,0.2);
+}
+
+.btn-outline-secondary {
+    border: 2px solid var(--brand);
+    color: var(--brand);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    transform: translateY(-2px);
+}
+
+/* Footer with Modern Style */
+.site-footer {
+    background: linear-gradient(180deg, transparent, rgba(107,79,58,0.03));
+    padding: 4rem 0 2rem;
+    position: relative;
+    margin-top: 6rem;
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 20%;
+    left: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(107,79,58,0.1), transparent);
+}
+
+.footer-title {
+    color: var(--brand);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+    color: var(--text);
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: var(--brand);
+    transform: translateX(5px);
+}
+
+.footer-social {
+    display: flex;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.footer-social a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(107,79,58,0.1);
+    color: var(--brand);
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    background: var(--brand);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* Page Transitions */
+.fade-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.fade-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms, transform 300ms;
+}
+
+/* Utility Classes */
+.text-brand { color: var(--brand) !important; }
+.bg-brand { background-color: var(--brand) !important; }
+.shadow-hover { transition: var(--transition); }
+.shadow-hover:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(45deg, rgba(59,47,47,0.95), rgba(140,90,82,0.95));
+    color: #fff;
+    padding: 6rem 0;
+    margin-bottom: 4rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    opacity: 0.1;
+}
+
+/* Contact Form Styling */
+.form-control {
+    border: 1px solid rgba(107,79,58,0.2);
+    transition: var(--transition);
+    padding: 0.75rem 1rem;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(207,160,122,0.25);
+}
+
+/* Custom Alert Styling */
+.alert {
+    border: none;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+}
+
+.alert-success {
+    background: rgba(47,171,102,0.1);
+    color: #2fab66;
+}
+
+.alert-danger {
+    background: rgba(220,53,69,0.1);
+    color: #dc3545;
+}
